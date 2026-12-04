@@ -3,188 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Portafolio</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Ethan Silvestre Badia · Desarrollador web</title>
+    <meta name="description" content="Portafolio de Ethan Silvestre Badia, estudiante de Ingeniería en Informática en Duoc UC. Proyectos web y móviles con capturas y código.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="Ethan Silvestre Badia · Desarrollador web">
+    <meta property="og:description" content="Proyectos web y móviles con capturas y código fuente.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://r3xyzz.github.io/Portafolio-de-muestra/">
+    <meta property="og:image" content="https://r3xyzz.github.io/Portafolio-de-muestra/photo/20230302_143341.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314323f'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23f2c14e'%3EES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Navegación -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="#inicio" class="logo">MiPortafolio</a>
-            <button class="menu-toggle" id="menuToggle">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#sobre-mi">Sobre mí</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-        </div>
-    </nav>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
 
-    <!-- Sección Inicio/Hero -->
+    <!-- Navegación -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#inicio" class="logo" aria-label="Ir al inicio">Ethan<span>.</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <nav aria-label="Principal">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#sobre-mi">Sobre mí</a></li>
+                    <li><a href="#habilidades">Habilidades</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+    <!-- Hero -->
     <section id="inicio" class="hero">
-        <div class="container">
+        <div class="container hero-inner">
             <div class="hero-content">
-                <h1 class="hero-title">Hola, soy <span class="highlight">Ethan Silvestre Badia</span></h1>
-                <p class="hero-subtitle">Desarrollador Web & <span id="typed-text"></span></p>
-                <p class="hero-description">Creo soluciones digitales innovadoras y funcionales con las últimas tecnologías web.</p>
+                <p class="hero-place"><i class="fas fa-location-dot" aria-hidden="true"></i> Viña del Mar, Chile · 33°S 71°O</p>
+                <h1 class="hero-title">Ethan Silvestre Badia</h1>
+                <p class="hero-subtitle">Desarrollo <span id="typed-text" class="typed">aplicaciones web</span></p>
+                <p class="hero-description">Estudiante de Ingeniería en Informática en Duoc UC. Construyo prototipos web y móviles: desde la interfaz hasta la base de datos.</p>
                 <div class="hero-buttons">
-                    <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
-                    <a href="#contacto" class="btn btn-secondary">Contactar</a>
+                    <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+                    <a href="doc/Curriculum.pdf" class="btn btn-secondary" download="Curriculum-Ethan-Silvestre-Badia.pdf">
+                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Descargar CV
+                    </a>
                 </div>
             </div>
             <div class="hero-image">
+                <svg class="contours" viewBox="0 0 400 400" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="1.2">
+                        <path d="M200 18c92 4 176 70 180 172 5 108-80 196-186 192C88 378 16 300 20 196 24 96 104 14 200 18z"/>
+                        <path d="M201 42c80 3 151 62 154 150 4 92-68 166-158 163C107 352 46 286 49 196 52 110 120 39 201 42z"/>
+                        <path d="M200 66c68 3 127 52 129 128 3 78-58 140-133 137C121 328 70 272 73 196 76 124 132 63 200 66z"/>
+                    </g>
+                </svg>
                 <div class="image-photo">
-                    <img src="photo/20230302_143341.jpg" alt="Foto de Ethan Silvestre Badia" />
+                    <img src="photo/20230302_143341.jpg" alt="Foto de Ethan Silvestre Badia" width="300" height="300" fetchpriority="high">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Sección Sobre Mí -->
+    <!-- Sobre mí -->
     <section id="sobre-mi" class="section about">
-        <div class="container">
-            <h2 class="section-title">Sobre Mí</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Mi Historia</h3>
-                    <p>Soy estudiante de Ingeniería en Informática en Duoc UC, enfocado en lenguajes de programación y desarrollo web. Me mantengo al día con las últimas tendencias y tecnologías.</p>
-                    <p>Creo en el aprendizaje continuo y en transformar ideas complejas en experiencias digitales claras, bellas e intuitivas.</p>
-                    <div class="about-details">
-                        <div class="detail">
-                            <strong>Nombre:</strong> Ethan Silvestre Badia
-                        </div>
-                        <div class="detail">
-                            <strong>Ubicación:</strong> Viña del Mar, Valparaíso, Chile
-                        </div>
-                        <div class="detail">
-                            <strong>Email:</strong> ethansilvestrebadia69@gmail.com
-                        </div>
-                        <div class="detail">
-                            <strong>Disponibilidad:</strong> Disponible para proyectos
-                        </div>
-                    </div>
-                    <a href="doc/Curriculum.pdf" class="btn btn-outline" id="downloadCV" download>
-                        <i class="fas fa-download"></i> Descarga mi CV
-                    </a>
-                </div>
-                <div class="about-stats">
-                    <div class="stat">
-                        <div class="stat-number" id="projectsCount">0</div>
-                        <div class="stat-label">Proyectos Completados</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number" id="experienceYears">0</div>
-                        <div class="stat-label">Años de Experiencia</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number" id="clientsCount">0</div>
-                        <div class="stat-label">Clientes Satisfechos</div>
-                    </div>
-                </div>
+        <div class="container about-inner">
+            <div class="about-text">
+                <h2 class="section-title">Sobre mí</h2>
+                <p>Estudio Ingeniería en Informática en Duoc UC y me enfoco en lenguajes de programación y desarrollo web. Me gusta tomar un problema concreto, como el inventario de una constructora o las citas de una veterinaria, y convertirlo en una herramienta clara de usar.</p>
+                <p>Trabajo con TypeScript, PHP y MySQL, y diseño las interfaces antes de programarlas.</p>
+                <dl class="about-details">
+                    <div><dt>Ubicación</dt><dd>Viña del Mar, Valparaíso</dd></div>
+                    <div><dt>Estudios</dt><dd>Ing. en Informática, Duoc UC</dd></div>
+                    <div><dt>Email</dt><dd><a href="mailto:ethansilvestrebadia69@gmail.com">ethansilvestrebadia69@gmail.com</a></dd></div>
+                    <div><dt>Disponibilidad</dt><dd>Abierto a proyectos y práctica</dd></div>
+                </dl>
             </div>
+            <ul class="about-stats" aria-label="Resumen">
+                <li class="stat"><span class="stat-number" id="projectsCount">0</span><span class="stat-label">proyectos públicos</span></li>
+                <li class="stat"><span class="stat-number" id="demosCount">0</span><span class="stat-label">con capturas para ver</span></li>
+                <li class="stat"><span class="stat-number" id="skillsCount">0</span><span class="stat-label">tecnologías que uso</span></li>
+            </ul>
         </div>
     </section>
 
-    <!-- Sección Habilidades -->
+    <!-- Habilidades -->
     <section id="habilidades" class="section skills">
         <div class="container">
-            <h2 class="section-title">Mis Habilidades</h2>
-            <div class="skills-grid" id="skillsContainer">
-                <!-- Las habilidades se cargarán dinámicamente desde TypeScript -->
-            </div>
+            <h2 class="section-title">Habilidades</h2>
+            <ul class="skills-grid" id="skillsContainer"></ul>
         </div>
     </section>
 
-    <!-- Sección Proyectos -->
+    <!-- Proyectos -->
     <section id="proyectos" class="section projects">
         <div class="container">
-            <h2 class="section-title">Mis Proyectos</h2>
-            <p class="section-subtitle">Estos son proyectos públicos que puedo mostrar. Existen otros proyectos privados que por acuerdos de confidencialidad y razones contractuales no puedo mostrar en este portafolio.</p>
-            <div class="projects-filter">
-                <button class="filter-btn active" data-filter="all">Todos</button>
-                <button class="filter-btn" data-filter="web">Web</button>
-                <button class="filter-btn" data-filter="app">Apps</button>
-                <button class="filter-btn" data-filter="design">Diseño</button>
+            <div class="projects-head">
+                <div>
+                    <h2 class="section-title">Proyectos</h2>
+                    <p class="section-subtitle">Proyectos públicos. Otros trabajos quedan fuera por acuerdos de confidencialidad.</p>
+                </div>
+                <div class="projects-filter" role="group" aria-label="Filtrar proyectos">
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+                    <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+                    <button class="filter-btn" data-filter="app" aria-pressed="false">Móvil</button>
+                </div>
             </div>
-            <div class="projects-grid" id="projectsContainer">
-                <!-- Los proyectos se cargarán dinámicamente desde TypeScript -->
-            </div>
+            <div class="projects-grid" id="projectsContainer" aria-live="polite"></div>
         </div>
     </section>
 
-    <!-- Sección Contacto -->
+    <!-- Contacto -->
     <section id="contacto" class="section contact">
-        <div class="container">
-            <h2 class="section-title">Contacto</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Ponte en contacto</h3>
-                    <p>¿Tienes un proyecto en mente? ¡Hablemos!</p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p>ethansilvestrebadia69@gmail.com</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <h4>Teléfono</h4>
-                                <p>984614288</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Ubicación</h4>
-                                <p>Viña del Mar, Valparaíso, Chile</p>
-                            </div>
-                        </div>
+        <div class="container contact-inner">
+            <div class="contact-info">
+                <h2 class="section-title">Contacto</h2>
+                <p>¿Tienes un proyecto o una oferta de práctica? Escríbeme y respondo por correo.</p>
+                <ul class="contact-details">
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:ethansilvestrebadia69@gmail.com">ethansilvestrebadia69@gmail.com</a></li>
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+56984614288">+56 9 8461 4288</a></li>
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Viña del Mar, Valparaíso, Chile</span></li>
+                </ul>
+                <div class="social-links">
+                    <a href="https://github.com/r3xyzz" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/ethan-silvestre-badia69" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/ethansb.py/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" autocomplete="name" required>
                     </div>
-                    <div class="social-links">
-                        <a href="https://github.com/r3xyzz" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/ethan-silvestre-badia69" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/ethansb.py/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                    <div class="form-group">
+                        <label for="email">Tu email</label>
+                        <input type="email" id="email" autocomplete="email" required>
                     </div>
                 </div>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <input type="text" id="name" placeholder="Tu Nombre" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" placeholder="Tu Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" id="subject" placeholder="Asunto" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" rows="5" placeholder="Tu Mensaje" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
-                    <p id="formMessage"></p>
-                </form>
-            </div>
+                <div class="form-group">
+                    <label for="subject">Asunto</label>
+                    <input type="text" id="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensaje</label>
+                    <textarea id="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Abrir en mi correo</button>
+                <p class="form-hint">Se abre tu app de correo con el mensaje listo para enviar.</p>
+                <p id="formMessage" role="status"></p>
+            </form>
         </div>
     </section>
+    </main>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; <span id="currentYear"></span> Ethan Silvestre Badia. Todos los derechos reservados.</p>
-            <p class="footer-links">
-                <a href="#inicio">Inicio</a> | 
-                <a href="#sobre-mi">Sobre mí</a> | 
-                <a href="#proyectos">Proyectos</a> | 
-                <a href="#contacto">Contacto</a>
-            </p>
+        <div class="container footer-inner">
+            <p>&copy; <span id="currentYear"></span> Ethan Silvestre Badia</p>
+            <a href="#inicio" class="to-top">Volver arriba <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
         </div>
     </footer>
 
