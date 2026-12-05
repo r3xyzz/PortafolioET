@@ -9,10 +9,145 @@ const skillsData = [
     { id: 5, name: "Node.js", icon: "fab fa-node-js", level: 70 },
     { id: 6, name: "Git", icon: "fab fa-git-alt", level: 85 },
     { id: 7, name: "Diseño UI/UX", icon: "fas fa-palette", level: 75 },
-    { id: 8, name: "Bases de Datos", icon: "fas fa-database", level: 65 }
+    { id: 8, name: "Bases de Datos", icon: "fas fa-database", level: 65 },
+    { id: 9, name: "Tailwind CSS", icon: "fas fa-wind", level: 75 },
+    { id: 10, name: "Python", icon: "fab fa-python", level: 65 },
+    { id: 11, name: "Django REST", icon: "fas fa-server", level: 60 },
+    { id: 12, name: "PostgreSQL · Supabase", icon: "fas fa-layer-group", level: 65 }
 ];
-// Proyectos reales
+// Textos en inglés de los elementos con data-i18n. El español se toma del propio HTML.
+const englishText = {
+    'meta.title': 'Ethan Silvestre Badia · Web developer',
+    'meta.description': 'Portfolio of Ethan Silvestre Badia, Computer Engineering student at Duoc UC. Web and mobile projects with screenshots and code.',
+    'nav.skip': 'Skip to content',
+    'nav.home': 'Go to top',
+    'nav.main': 'Main',
+    'nav.about': 'About',
+    'nav.skills': 'Skills',
+    'nav.projects': 'Projects',
+    'nav.contact': 'Contact',
+    'nav.openMenu': 'Open menu',
+    'hero.place': 'Viña del Mar, Chile · 33°S 71°W',
+    'hero.build': 'I build',
+    'hero.description': 'Computer Engineering student at Duoc UC. I build web and mobile prototypes, from the interface down to the database.',
+    'hero.viewProjects': 'View projects',
+    'hero.cv': 'Download CV (Spanish)',
+    'hero.photoAlt': 'Photo of Ethan Silvestre Badia',
+    'about.title': 'About me',
+    'about.p1': 'I study Computer Engineering at Duoc UC and focus on programming languages and web development. I like taking a concrete problem, like a construction company\'s inventory or a vet clinic\'s appointments, and turning it into a tool that is clear to use.',
+    'about.p2': 'I work with TypeScript, PHP and MySQL, and I design interfaces before I code them.',
+    'about.locationLabel': 'Location',
+    'about.location': 'Viña del Mar, Valparaíso, Chile',
+    'about.studiesLabel': 'Education',
+    'about.studies': 'Computer Engineering, Duoc UC',
+    'about.availabilityLabel': 'Availability',
+    'about.availability': 'Open to projects and internships',
+    'about.statsLabel': 'Summary',
+    'about.statProjects': 'public projects',
+    'about.statDemos': 'with screenshots to browse',
+    'about.statSkills': 'technologies I use',
+    'skills.title': 'Skills',
+    'projects.title': 'Projects',
+    'projects.subtitle': 'Public projects only. Other work is not shown due to confidentiality agreements.',
+    'projects.filterLabel': 'Filter projects',
+    'projects.all': 'All',
+    'projects.mobile': 'Mobile',
+    'contact.title': 'Contact',
+    'contact.intro': 'Have a project or an internship offer? Write to me and I\'ll reply by email.',
+    'contact.location': 'Viña del Mar, Valparaíso, Chile',
+    'contact.name': 'Name',
+    'contact.email': 'Your email',
+    'contact.subject': 'Subject',
+    'contact.message': 'Message',
+    'contact.submit': 'Open in my email app',
+    'contact.hint': 'Your email app opens with the message ready to send.',
+    'footer.top': 'Back to top'
+};
+// Textos generados desde TypeScript, en ambos idiomas
+const uiText = {
+    es: {
+        typed: ['aplicaciones web', 'apps móviles', 'sistemas con PHP y MySQL', 'interfaces claras'],
+        skillLevel: (name) => `Nivel en ${name}`,
+        viewShots: 'Ver capturas',
+        viewShotsOf: (title) => `Ver capturas de ${title}`,
+        code: 'Código',
+        shotAlt: (title, n, total) => `${title}, captura ${n} de ${total}`,
+        close: 'Cerrar',
+        prev: 'Captura anterior',
+        next: 'Captura siguiente',
+        goTo: (n) => `Ir a captura ${n}`,
+        openMenu: 'Abrir menú',
+        closeMenu: 'Cerrar menú',
+        formError: 'Revisa los campos marcados: todos son obligatorios y el email debe ser válido.',
+        formOk: 'Mensaje preparado en tu app de correo. Revísalo y envíalo desde ahí.',
+        switchTo: 'Switch to English'
+    },
+    en: {
+        typed: ['web applications', 'mobile apps', 'PHP and MySQL systems', 'clear interfaces'],
+        skillLevel: (name) => `${name} level`,
+        viewShots: 'View screenshots',
+        viewShotsOf: (title) => `View screenshots of ${title}`,
+        code: 'Code',
+        shotAlt: (title, n, total) => `${title}, screenshot ${n} of ${total}`,
+        close: 'Close',
+        prev: 'Previous screenshot',
+        next: 'Next screenshot',
+        goTo: (n) => `Go to screenshot ${n}`,
+        openMenu: 'Open menu',
+        closeMenu: 'Close menu',
+        formError: 'Check the highlighted fields: all are required and the email must be valid.',
+        formOk: 'Message ready in your email app. Review it and send it from there.',
+        switchTo: 'Cambiar a español'
+    }
+};
+const skillsEn = {
+    7: 'UI/UX Design',
+    8: 'Databases'
+};
+const projectsEn = {
+    1: { title: 'Mascota Feliz · Staff View', description: 'Mobile app for veterinarians: appointment management, care and pet follow-up.', tags: ['Mobile', 'UI/UX', 'Veterinary'] },
+    2: { title: 'Mascota Feliz · Client View', description: 'Web prototype for clients: bookings and pet follow-up.', tags: ['Front-end', 'UX', 'Veterinary'] },
+    3: { title: 'Habitly · Habit Tracker', description: 'Mobile app to create and track daily habits.', tags: ['Mobile', 'Habits', 'UI'] },
+    4: { title: 'Digital Accounting Module', description: 'Pluggable module for business accounting and finance, connected to clients\' local databases.', tags: ['Accounting', 'Integration', 'Local DB'] },
+    5: { title: 'Arma tu Tarrito · 3D Quote Tool', description: 'Quoting and 3D modeling to customize jars and packaging.', tags: ['3D', 'Quotes', 'UI'] },
+    6: { title: 'Digital Transformation', description: 'Digital transformation portal to manage initiatives, connected to corporate local databases.', tags: ['Transformation', 'Management', 'Local DB'] },
+    7: { title: 'Recycling Portal', description: 'Informational site about plastic recycling and sustainability.', tags: ['Recycling', 'Sustainability', 'Web'] },
+    9: { title: 'VTM Logistics · Logistics Dashboard', description: 'Transport and logistics management system: service orders, vehicle fleet, live cargo tracking and an automatic quote calculator.', tags: ['React', 'TypeScript', 'Supabase', 'Logistics'] },
+    10: { title: 'EcoTerra · Operations Management and AI', description: 'Team-built system for inventory, quotes, invoicing and AI predictions (arrival times, prices and stock restocking) for a road stabilization company.', tags: ['React', 'Django REST', 'PostgreSQL', 'scikit-learn'] },
+    8: { title: 'Sistema-de-Gestion-ET', description: 'Plain PHP (vanilla) + MySQL (XAMPP) + CMD project to manage a construction company\'s materials inventory.', tags: ['PHP', 'MySQL', 'Inventory'] }
+};
+// Proyectos reales (los más recientes primero)
 const projectsData = [
+    {
+        id: 9,
+        title: "VTM Logistics · Dashboard Logístico",
+        description: "Sistema de gestión de transporte y logística: órdenes de servicio, flota de vehículos, tracking de cargas en tiempo real y cotizador automático.",
+        category: "web",
+        tags: ["React", "TypeScript", "Supabase", "Logística"],
+        codeUrl: "https://github.com/r3xyzz/VTMLogisticsDashboardDesign",
+        images: [
+            "demo/vtm 1.png",
+            "demo/vtm2.png",
+            "demo/vtm 3.png",
+            "demo/vtm 4.png",
+            "demo/vtm 5.png"
+        ]
+    },
+    {
+        id: 10,
+        title: "EcoTerra · Gestión Operativa e IA",
+        description: "Sistema en equipo de inventario, cotizaciones, facturación y predicciones con IA (tiempos de llegada, precios y reposición de stock) para una empresa de estabilización de caminos.",
+        category: "web",
+        tags: ["React", "Django REST", "PostgreSQL", "scikit-learn"],
+        codeUrl: "https://github.com/aravegac/Proyecto-Sistema-Ecoterra",
+        images: [
+            "demo/eco 1.png",
+            "demo/eco 2.png",
+            "demo/eco3.png",
+            "demo/eco 4.png",
+            "demo/eco 5.png"
+        ]
+    },
     {
         id: 1,
         title: "Mascota Feliz · Vista Trabajador",
@@ -121,7 +256,11 @@ class PortfolioApp {
         this.contactForm = document.getElementById('contactForm');
         this.formMessage = document.getElementById('formMessage');
         this.currentFilter = 'all';
+        this.lang = 'es';
+        this.spanishText = new Map();
+        this.typing = { index: 0, char: 0, deleting: true };
         this.setCurrentYear();
+        this.setupLanguage();
         this.renderSkills();
         this.renderProjects();
         this.setupStats();
@@ -135,6 +274,77 @@ class PortfolioApp {
         const yearElement = document.getElementById('currentYear');
         if (yearElement)
             yearElement.textContent = new Date().getFullYear().toString();
+    }
+    get t() {
+        return uiText[this.lang];
+    }
+    // Idioma: guardado en localStorage; si no hay, se usa el del navegador
+    setupLanguage() {
+        var _a;
+        // Guardar los textos en español que ya trae el HTML
+        const attrs = [
+            ['data-i18n', el => el.textContent],
+            ['data-i18n-aria', el => el.getAttribute('aria-label')],
+            ['data-i18n-alt', el => el.getAttribute('alt')],
+            ['data-i18n-content', el => el.getAttribute('content')]
+        ];
+        attrs.forEach(([attr, read]) => {
+            document.querySelectorAll(`[${attr}]`).forEach(el => {
+                var _a;
+                const key = el.getAttribute(attr);
+                if (!this.spanishText.has(key))
+                    this.spanishText.set(key, (_a = read(el)) !== null && _a !== void 0 ? _a : '');
+            });
+        });
+        let saved = null;
+        try {
+            saved = localStorage.getItem('lang');
+        }
+        catch ( /* almacenamiento bloqueado */_b) { /* almacenamiento bloqueado */ }
+        const initial = saved === 'es' || saved === 'en'
+            ? saved
+            : (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+        this.applyLanguage(initial);
+        (_a = document.getElementById('langToggle')) === null || _a === void 0 ? void 0 : _a.addEventListener('click', () => {
+            const next = this.lang === 'es' ? 'en' : 'es';
+            this.applyLanguage(next);
+            try {
+                localStorage.setItem('lang', next);
+            }
+            catch ( /* sin persistencia */_a) { /* sin persistencia */ }
+            this.renderSkills();
+            this.renderProjects();
+            this.resetTyping();
+        });
+    }
+    applyLanguage(lang) {
+        var _a, _b;
+        this.lang = lang;
+        document.documentElement.lang = lang;
+        const text = (key) => { var _a, _b; return (_b = (_a = (lang === 'en' ? englishText[key] : this.spanishText.get(key))) !== null && _a !== void 0 ? _a : this.spanishText.get(key)) !== null && _b !== void 0 ? _b : ''; };
+        document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = text(el.getAttribute('data-i18n')); });
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', text(el.getAttribute('data-i18n-aria'))));
+        document.querySelectorAll('[data-i18n-alt]').forEach(el => el.setAttribute('alt', text(el.getAttribute('data-i18n-alt'))));
+        document.querySelectorAll('[data-i18n-content]').forEach(el => el.setAttribute('content', text(el.getAttribute('data-i18n-content'))));
+        const toggle = document.getElementById('langToggle');
+        if (toggle) {
+            toggle.setAttribute('aria-label', this.t.switchTo);
+            toggle.setAttribute('lang', lang === 'es' ? 'en' : 'es');
+            toggle.dataset.current = lang;
+        }
+        const menuOpen = (_a = this.navLinks) === null || _a === void 0 ? void 0 : _a.classList.contains('active');
+        (_b = this.menuToggle) === null || _b === void 0 ? void 0 : _b.setAttribute('aria-label', menuOpen ? this.t.closeMenu : this.t.openMenu);
+        if (this.formMessage) {
+            this.formMessage.textContent = '';
+            this.formMessage.className = '';
+        }
+    }
+    resetTyping() {
+        const el = document.getElementById('typed-text');
+        const first = this.t.typed[0];
+        this.typing = { index: 0, char: first.length, deleting: true };
+        if (el)
+            el.textContent = first;
     }
     // Ejecuta callback una sola vez cuando el elemento entra en pantalla
     onVisible(element, callback) {
@@ -184,30 +394,38 @@ class PortfolioApp {
     }
     setupTypingEffect() {
         const typedTextElement = document.getElementById('typed-text');
+        this.resetTyping();
         if (!typedTextElement || prefersReducedMotion)
             return;
-        const texts = ['aplicaciones web', 'apps móviles', 'sistemas con PHP y MySQL', 'interfaces claras'];
-        let textIndex = 0;
-        let charIndex = texts[0].length;
-        let isDeleting = true;
+        // El estado vive en this.typing para poder reiniciarlo al cambiar de idioma
         const type = () => {
-            const currentText = texts[textIndex];
-            charIndex += isDeleting ? -1 : 1;
-            typedTextElement.textContent = currentText.substring(0, charIndex);
-            if (!isDeleting && charIndex === currentText.length) {
-                isDeleting = true;
+            const s = this.typing;
+            const texts = this.t.typed;
+            const currentText = texts[s.index];
+            s.char = Math.max(0, Math.min(currentText.length, s.char + (s.deleting ? -1 : 1)));
+            typedTextElement.textContent = currentText.substring(0, s.char);
+            if (!s.deleting && s.char === currentText.length) {
+                s.deleting = true;
                 setTimeout(type, 1800);
             }
-            else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                textIndex = (textIndex + 1) % texts.length;
+            else if (s.deleting && s.char === 0) {
+                s.deleting = false;
+                s.index = (s.index + 1) % texts.length;
                 setTimeout(type, 400);
             }
             else {
-                setTimeout(type, isDeleting ? 40 : 85);
+                setTimeout(type, s.deleting ? 40 : 85);
             }
         };
         setTimeout(type, 2200);
+    }
+    skillName(skill) {
+        var _a;
+        return this.lang === 'en' ? (_a = skillsEn[skill.id]) !== null && _a !== void 0 ? _a : skill.name : skill.name;
+    }
+    localize(project) {
+        const en = this.lang === 'en' ? projectsEn[project.id] : undefined;
+        return en ? Object.assign(Object.assign({}, project), en) : project;
     }
     renderSkills() {
         const container = this.skillsContainer;
@@ -216,8 +434,8 @@ class PortfolioApp {
         container.innerHTML = skillsData.map(skill => `
             <li class="skill-card">
                 <span class="skill-icon"><i class="${skill.icon}" aria-hidden="true"></i></span>
-                <h3 class="skill-name">${skill.name}</h3>
-                <div class="skill-level" role="meter" aria-label="Nivel en ${skill.name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${skill.level}">
+                <h3 class="skill-name">${this.skillName(skill)}</h3>
+                <div class="skill-level" role="meter" aria-label="${this.t.skillLevel(this.skillName(skill))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${skill.level}">
                     <div class="skill-progress" data-level="${skill.level}"></div>
                 </div>
             </li>
@@ -235,13 +453,14 @@ class PortfolioApp {
         const filteredProjects = this.currentFilter === 'all'
             ? projectsData
             : projectsData.filter(project => project.category === this.currentFilter);
-        container.innerHTML = filteredProjects.map(project => {
+        container.innerHTML = filteredProjects.map(raw => {
             var _a;
+            const project = this.localize(raw);
             const images = (_a = project.images) !== null && _a !== void 0 ? _a : [];
             const hasImages = images.length > 0;
             const categoryIcon = project.category === 'app' ? 'fas fa-mobile-screen' : 'fas fa-globe';
             const imageSection = hasImages
-                ? `<button class="project-image" data-project="${project.id}" aria-label="Ver capturas de ${project.title}">
+                ? `<button class="project-image" data-project="${project.id}" aria-label="${this.t.viewShotsOf(project.title)}">
                         <img src="${encodeURI(images[0])}" alt="" loading="lazy" decoding="async">
                         <span class="shots-count"><i class="fas fa-images" aria-hidden="true"></i> ${images.length}</span>
                    </button>`
@@ -256,8 +475,8 @@ class PortfolioApp {
                             ${project.tags.map(tag => `<li class="tag">${tag}</li>`).join('')}
                         </ul>
                         <div class="project-links">
-                            ${hasImages ? `<button class="project-link" data-project="${project.id}"><i class="fas fa-images" aria-hidden="true"></i> Ver capturas</button>` : ''}
-                            ${project.codeUrl ? `<a href="${project.codeUrl}" class="project-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Código</a>` : ''}
+                            ${hasImages ? `<button class="project-link" data-project="${project.id}"><i class="fas fa-images" aria-hidden="true"></i> ${this.t.viewShots}</button>` : ''}
+                            ${project.codeUrl ? `<a href="${project.codeUrl}" class="project-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> ${this.t.code}</a>` : ''}
                         </div>
                     </div>
                 </article>
@@ -268,7 +487,7 @@ class PortfolioApp {
                 var _a;
                 const project = projectsData.find(p => p.id === Number(button.dataset.project));
                 if ((_a = project === null || project === void 0 ? void 0 : project.images) === null || _a === void 0 ? void 0 : _a.length)
-                    this.openDemoModal(project, button);
+                    this.openDemoModal(this.localize(project), button);
             });
         });
     }
@@ -286,22 +505,22 @@ class PortfolioApp {
                 <div class="modal-header">
                     <h3 class="modal-title" id="modal-title">${project.title}</h3>
                     <span class="modal-counter" aria-live="polite"></span>
-                    <button class="modal-close" aria-label="Cerrar"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                    <button class="modal-close" aria-label="${this.t.close}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
                 </div>
                 <div class="carousel-container">
                     ${images.map((img, idx) => `
                         <div class="carousel-slide${idx === 0 ? ' active' : ''}">
-                            <img src="${encodeURI(img)}" alt="${project.title}, captura ${idx + 1} de ${images.length}" ${idx > 0 ? 'loading="lazy"' : ''}>
+                            <img src="${encodeURI(img)}" alt="${this.t.shotAlt(project.title, idx + 1, images.length)}" ${idx > 0 ? 'loading="lazy"' : ''}>
                         </div>
                     `).join('')}
                     ${images.length > 1 ? `
-                        <button class="carousel-nav prev" aria-label="Captura anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                        <button class="carousel-nav next" aria-label="Captura siguiente"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                        <button class="carousel-nav prev" aria-label="${this.t.prev}"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="carousel-nav next" aria-label="${this.t.next}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                     ` : ''}
                 </div>
                 ${images.length > 1 ? `
                 <div class="carousel-controls">
-                    ${images.map((_, idx) => `<button class="carousel-dot${idx === 0 ? ' active' : ''}" aria-label="Ir a captura ${idx + 1}"></button>`).join('')}
+                    ${images.map((_, idx) => `<button class="carousel-dot${idx === 0 ? ' active' : ''}" aria-label="${this.t.goTo(idx + 1)}"></button>`).join('')}
                 </div>` : ''}
             </div>
         `;
@@ -376,7 +595,7 @@ class PortfolioApp {
         const setOpen = (open) => {
             links.classList.toggle('active', open);
             toggle.setAttribute('aria-expanded', String(open));
-            toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+            toggle.setAttribute('aria-label', open ? this.t.closeMenu : this.t.openMenu);
             const icon = toggle.querySelector('i');
             if (icon)
                 icon.className = open ? 'fas fa-xmark' : 'fas fa-bars';
@@ -421,14 +640,14 @@ class PortfolioApp {
                     firstInvalid = field;
             });
             if (firstInvalid) {
-                this.showFormMessage('Revisa los campos marcados: todos son obligatorios y el email debe ser válido.', 'error');
+                this.showFormMessage(this.t.formError, 'error');
                 firstInvalid.focus();
                 return;
             }
             const [name, email, subject, message] = fields.map(f => f.value.trim());
             const body = `${message}\n\n— ${name} (${email})`;
             window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            this.showFormMessage('Mensaje preparado en tu app de correo. Revísalo y envíalo desde ahí.', 'success');
+            this.showFormMessage(this.t.formOk, 'success');
         });
     }
     showFormMessage(text, type) {

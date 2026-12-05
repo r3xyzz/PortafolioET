@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ethan Silvestre Badia · Desarrollador web</title>
-    <meta name="description" content="Portafolio de Ethan Silvestre Badia, estudiante de Ingeniería en Informática en Duoc UC. Proyectos web y móviles con capturas y código.">
+    <title data-i18n="meta.title">Ethan Silvestre Badia · Desarrollador web</title>
+    <meta name="description" data-i18n-content="meta.description" content="Portafolio de Ethan Silvestre Badia, estudiante de Ingeniería en Informática en Duoc UC. Proyectos web y móviles con capturas y código.">
     <meta name="theme-color" content="#000000">
     <meta property="og:title" content="Ethan Silvestre Badia · Desarrollador web">
     <meta property="og:description" content="Proyectos web y móviles con capturas y código fuente.">
@@ -19,23 +19,29 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
 
     <!-- Navegación -->
     <header class="navbar" id="navbar">
         <div class="container nav-inner">
-            <a href="#inicio" class="logo" aria-label="Ir al inicio">Ethan<span>.</span></a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-                <i class="fas fa-bars" aria-hidden="true"></i>
-            </button>
-            <nav aria-label="Principal">
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#sobre-mi">Sobre mí</a></li>
-                    <li><a href="#habilidades">Habilidades</a></li>
-                    <li><a href="#proyectos">Proyectos</a></li>
-                    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
-                </ul>
-            </nav>
+            <a href="#inicio" class="logo" data-i18n-aria="nav.home" aria-label="Ir al inicio">Ethan<span>.</span></a>
+            <div class="nav-right">
+                <nav data-i18n-aria="nav.main" aria-label="Principal">
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+                        <li><a href="#habilidades" data-i18n="nav.skills">Habilidades</a></li>
+                        <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+                        <li><a href="#contacto" class="nav-cta" data-i18n="nav.contact">Contacto</a></li>
+                    </ul>
+                </nav>
+                <button class="lang-toggle" id="langToggle" type="button" lang="en" aria-label="Switch to English">
+                    <span class="lang-opt" data-lang="es">ES</span>
+                    <span class="lang-opt" data-lang="en">EN</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" data-i18n-aria="nav.openMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -44,14 +50,14 @@
     <section id="inicio" class="hero">
         <div class="container hero-inner">
             <div class="hero-content">
-                <p class="hero-place"><i class="fas fa-location-dot" aria-hidden="true"></i> Viña del Mar, Chile · 33°S 71°O</p>
+                <p class="hero-place"><i class="fas fa-location-dot" aria-hidden="true"></i> <span data-i18n="hero.place">Viña del Mar, Chile · 33°S 71°O</span></p>
                 <h1 class="hero-title">Ethan Silvestre Badia</h1>
-                <p class="hero-subtitle">Desarrollo <span id="typed-text" class="typed">aplicaciones web</span></p>
-                <p class="hero-description">Estudiante de Ingeniería en Informática en Duoc UC. Construyo prototipos web y móviles: desde la interfaz hasta la base de datos.</p>
+                <p class="hero-subtitle"><span data-i18n="hero.build">Desarrollo</span> <span id="typed-text" class="typed">aplicaciones web</span></p>
+                <p class="hero-description" data-i18n="hero.description">Estudiante de Ingeniería en Informática en Duoc UC. Construyo prototipos web y móviles: desde la interfaz hasta la base de datos.</p>
                 <div class="hero-buttons">
-                    <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+                    <a href="#proyectos" class="btn btn-primary" data-i18n="hero.viewProjects">Ver proyectos</a>
                     <a href="doc/Curriculum.pdf" class="btn btn-secondary" download="Curriculum-Ethan-Silvestre-Badia.pdf">
-                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Descargar CV
+                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i> <span data-i18n="hero.cv">Descargar CV</span>
                     </a>
                 </div>
             </div>
@@ -64,7 +70,7 @@
                     </g>
                 </svg>
                 <div class="image-photo">
-                    <img src="photo/20230302_143341.jpg" alt="Foto de Ethan Silvestre Badia" width="300" height="300" fetchpriority="high">
+                    <img src="photo/20230302_143341.jpg" data-i18n-alt="hero.photoAlt" alt="Foto de Ethan Silvestre Badia" width="300" height="300" fetchpriority="high">
                 </div>
             </div>
         </div>
@@ -74,20 +80,20 @@
     <section id="sobre-mi" class="section about">
         <div class="container about-inner">
             <div class="about-text">
-                <h2 class="section-title">Sobre mí</h2>
-                <p>Estudio Ingeniería en Informática en Duoc UC y me enfoco en lenguajes de programación y desarrollo web. Me gusta tomar un problema concreto, como el inventario de una constructora o las citas de una veterinaria, y convertirlo en una herramienta clara de usar.</p>
-                <p>Trabajo con TypeScript, PHP y MySQL, y diseño las interfaces antes de programarlas.</p>
+                <h2 class="section-title" data-i18n="about.title">Sobre mí</h2>
+                <p data-i18n="about.p1">Estudio Ingeniería en Informática en Duoc UC y me enfoco en lenguajes de programación y desarrollo web. Me gusta tomar un problema concreto, como el inventario de una constructora o las citas de una veterinaria, y convertirlo en una herramienta clara de usar.</p>
+                <p data-i18n="about.p2">Trabajo con TypeScript, PHP y MySQL, y diseño las interfaces antes de programarlas.</p>
                 <dl class="about-details">
-                    <div><dt>Ubicación</dt><dd>Viña del Mar, Valparaíso</dd></div>
-                    <div><dt>Estudios</dt><dd>Ing. en Informática, Duoc UC</dd></div>
+                    <div><dt data-i18n="about.locationLabel">Ubicación</dt><dd data-i18n="about.location">Viña del Mar, Valparaíso</dd></div>
+                    <div><dt data-i18n="about.studiesLabel">Estudios</dt><dd data-i18n="about.studies">Ing. en Informática, Duoc UC</dd></div>
                     <div><dt>Email</dt><dd><a href="mailto:ethansilvestrebadia69@gmail.com">ethansilvestrebadia69@gmail.com</a></dd></div>
-                    <div><dt>Disponibilidad</dt><dd>Abierto a proyectos y práctica</dd></div>
+                    <div><dt data-i18n="about.availabilityLabel">Disponibilidad</dt><dd data-i18n="about.availability">Abierto a proyectos y práctica</dd></div>
                 </dl>
             </div>
-            <ul class="about-stats" aria-label="Resumen">
-                <li class="stat"><span class="stat-number" id="projectsCount">0</span><span class="stat-label">proyectos públicos</span></li>
-                <li class="stat"><span class="stat-number" id="demosCount">0</span><span class="stat-label">con capturas para ver</span></li>
-                <li class="stat"><span class="stat-number" id="skillsCount">0</span><span class="stat-label">tecnologías que uso</span></li>
+            <ul class="about-stats" data-i18n-aria="about.statsLabel" aria-label="Resumen">
+                <li class="stat"><span class="stat-number" id="projectsCount">0</span><span class="stat-label" data-i18n="about.statProjects">proyectos públicos</span></li>
+                <li class="stat"><span class="stat-number" id="demosCount">0</span><span class="stat-label" data-i18n="about.statDemos">con capturas para ver</span></li>
+                <li class="stat"><span class="stat-number" id="skillsCount">0</span><span class="stat-label" data-i18n="about.statSkills">tecnologías que uso</span></li>
             </ul>
         </div>
     </section>
@@ -95,7 +101,7 @@
     <!-- Habilidades -->
     <section id="habilidades" class="section skills">
         <div class="container">
-            <h2 class="section-title">Habilidades</h2>
+            <h2 class="section-title" data-i18n="skills.title">Habilidades</h2>
             <ul class="skills-grid" id="skillsContainer"></ul>
         </div>
     </section>
@@ -105,13 +111,13 @@
         <div class="container">
             <div class="projects-head">
                 <div>
-                    <h2 class="section-title">Proyectos</h2>
-                    <p class="section-subtitle">Proyectos públicos. Otros trabajos quedan fuera por acuerdos de confidencialidad.</p>
+                    <h2 class="section-title" data-i18n="projects.title">Proyectos</h2>
+                    <p class="section-subtitle" data-i18n="projects.subtitle">Proyectos públicos. Otros trabajos quedan fuera por acuerdos de confidencialidad.</p>
                 </div>
-                <div class="projects-filter" role="group" aria-label="Filtrar proyectos">
-                    <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+                <div class="projects-filter" role="group" data-i18n-aria="projects.filterLabel" aria-label="Filtrar proyectos">
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true" data-i18n="projects.all">Todos</button>
                     <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-                    <button class="filter-btn" data-filter="app" aria-pressed="false">Móvil</button>
+                    <button class="filter-btn" data-filter="app" aria-pressed="false" data-i18n="projects.mobile">Móvil</button>
                 </div>
             </div>
             <div class="projects-grid" id="projectsContainer" aria-live="polite"></div>
@@ -122,12 +128,12 @@
     <section id="contacto" class="section contact">
         <div class="container contact-inner">
             <div class="contact-info">
-                <h2 class="section-title">Contacto</h2>
-                <p>¿Tienes un proyecto o una oferta de práctica? Escríbeme y respondo por correo.</p>
+                <h2 class="section-title" data-i18n="contact.title">Contacto</h2>
+                <p data-i18n="contact.intro">¿Tienes un proyecto o una oferta de práctica? Escríbeme y respondo por correo.</p>
                 <ul class="contact-details">
                     <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:ethansilvestrebadia69@gmail.com">ethansilvestrebadia69@gmail.com</a></li>
                     <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+56984614288">+56 9 8461 4288</a></li>
-                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Viña del Mar, Valparaíso, Chile</span></li>
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span data-i18n="contact.location">Viña del Mar, Valparaíso, Chile</span></li>
                 </ul>
                 <div class="social-links">
                     <a href="https://github.com/r3xyzz" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
@@ -138,24 +144,24 @@
             <form class="contact-form" id="contactForm" novalidate>
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="name">Nombre</label>
+                        <label for="name" data-i18n="contact.name">Nombre</label>
                         <input type="text" id="name" autocomplete="name" required>
                     </div>
                     <div class="form-group">
-                        <label for="email">Tu email</label>
+                        <label for="email" data-i18n="contact.email">Tu email</label>
                         <input type="email" id="email" autocomplete="email" required>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="subject">Asunto</label>
+                    <label for="subject" data-i18n="contact.subject">Asunto</label>
                     <input type="text" id="subject" required>
                 </div>
                 <div class="form-group">
-                    <label for="message">Mensaje</label>
+                    <label for="message" data-i18n="contact.message">Mensaje</label>
                     <textarea id="message" rows="5" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Abrir en mi correo</button>
-                <p class="form-hint">Se abre tu app de correo con el mensaje listo para enviar.</p>
+                <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Abrir en mi correo</button>
+                <p class="form-hint" data-i18n="contact.hint">Se abre tu app de correo con el mensaje listo para enviar.</p>
                 <p id="formMessage" role="status"></p>
             </form>
         </div>
@@ -165,7 +171,7 @@
     <footer class="footer">
         <div class="container footer-inner">
             <p>&copy; <span id="currentYear"></span> Ethan Silvestre Badia</p>
-            <a href="#inicio" class="to-top">Volver arriba <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+            <a href="#inicio" class="to-top"><span data-i18n="footer.top">Volver arriba</span> <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
         </div>
     </footer>
 
