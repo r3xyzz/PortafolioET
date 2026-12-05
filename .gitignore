@@ -16,3 +16,6 @@ Thumbs.db
 
 # Salidas de TS (deja js/ porque lo necesitas servido)
 *.tsbuildinfo
+
+# PDF con datos personales (RUT)
+certificate/

@@ -630,6 +630,62 @@ button.project-image { cursor: zoom-in; }
 }
 .carousel-dot.active { background: var(--ink); width: 26px; border-radius: 999px; }
 
+/* Certificados */
+.cert-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--sun);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+}
+
+.cert-head { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+
+.cert-seal {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--sun);
+    color: var(--sun);
+    font-size: 1.5rem;
+}
+
+.cert-title { font: 700 1.35rem/1.25 var(--font-display); }
+.cert-issuer { color: var(--muted); }
+
+.cert-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 32px;
+    padding: 18px 0;
+    border-block: 1px solid var(--line);
+    margin-bottom: 24px;
+}
+.cert-meta dt { font-size: .875rem; color: var(--muted); }
+.cert-meta dd { font-weight: 500; }
+
+.cert-intro { color: var(--muted); margin-bottom: 14px; }
+
+.cert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+    margin-bottom: 26px;
+}
+.cert-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+}
+.cert-list i { color: var(--sea); width: 18px; text-align: center; }
+
 /* Contacto */
 .contact-inner {
     display: grid;
@@ -740,6 +796,7 @@ button.project-image { cursor: zoom-in; }
     .nav-links .nav-cta { margin-top: 12px; text-align: center; padding: 12px; }
 
     .about-details,
+    .cert-meta,
     .form-row { grid-template-columns: 1fr; }
     .about-stats { grid-template-columns: 1fr; }
     .stat { flex-direction: row; align-items: baseline; }
