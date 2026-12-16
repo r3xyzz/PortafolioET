@@ -32,7 +32,9 @@ const skillsData: Skill[] = [
     { id: 9, name: "Tailwind CSS", icon: "fas fa-wind", level: 75 },
     { id: 10, name: "Python", icon: "fab fa-python", level: 65 },
     { id: 11, name: "Django REST", icon: "fas fa-server", level: 60 },
-    { id: 12, name: "PostgreSQL · Supabase", icon: "fas fa-layer-group", level: 65 }
+    { id: 12, name: "PostgreSQL · Supabase", icon: "fas fa-layer-group", level: 65 },
+    { id: 13, name: "Rust", icon: "fab fa-rust", level: 55 },
+    { id: 14, name: "Tauri", icon: "fas fa-window-maximize", level: 60 }
 ];
 
 // ---------- Idiomas ----------
@@ -76,6 +78,7 @@ const englishText: Record<string, string> = {
     'projects.filterLabel': 'Filter projects',
     'projects.all': 'All',
     'projects.mobile': 'Mobile',
+    'projects.desktop': 'Desktop',
     'certs.title': 'Certificates',
     'certs.cardTitle': 'Module certifications · Computer Engineering',
     'certs.issuer': 'Duoc UC Professional Institute, Viña del Mar campus',
@@ -157,6 +160,8 @@ const projectsEn: Record<number, { title: string; description: string; tags: str
     5: { title: 'Arma tu Tarrito · 3D Quote Tool', description: 'Quoting and 3D modeling to customize jars and packaging.', tags: ['3D', 'Quotes', 'UI'] },
     6: { title: 'Digital Transformation', description: 'Digital transformation portal to manage initiatives, connected to corporate local databases.', tags: ['Transformation', 'Management', 'Local DB'] },
     7: { title: 'Recycling Portal', description: 'Informational site about plastic recycling and sustainability.', tags: ['Recycling', 'Sustainability', 'Web'] },
+    11: { title: 'Pulse Monitor · Dynamic Island for Windows', description: 'System monitor shaped like a dynamic island: CPU, RAM, NVIDIA GPU (usage and temperature), network, disks and processes, live every second. ~1.5 MB installer.', tags: ['Tauri 2', 'Rust', 'React', 'TypeScript'] },
+    12: { title: 'Mangekyo Console', description: 'Red eye drawn in the terminal with keyboard symbols: the pupil follows the mouse, it has 10 iris designs with animations, and it shows system info when PowerShell opens, neofetch style.', tags: ['Python', 'PowerShell', 'Terminal', 'ASCII art'] },
     9: { title: 'VTM Logistics · Logistics Dashboard', description: 'Transport and logistics management system: service orders, vehicle fleet, live cargo tracking and an automatic quote calculator.', tags: ['React', 'TypeScript', 'Supabase', 'Logistics'] },
     10: { title: 'EcoTerra · Operations Management and AI', description: 'Team-built system for inventory, quotes, invoicing and AI predictions (arrival times, prices and stock restocking) for a road stabilization company.', tags: ['React', 'Django REST', 'PostgreSQL', 'scikit-learn'] },
     8: { title: 'Sistema-de-Gestion-ET', description: 'Plain PHP (vanilla) + MySQL (XAMPP) + CMD project to manage a construction company\'s materials inventory.', tags: ['PHP', 'MySQL', 'Inventory'] }
@@ -164,6 +169,34 @@ const projectsEn: Record<number, { title: string; description: string; tags: str
 
 // Proyectos reales (los más recientes primero)
 const projectsData: Project[] = [
+    {
+        id: 11,
+        title: "Pulse Monitor · Isla dinámica para Windows",
+        description: "Monitor del sistema con forma de isla dinámica: CPU, RAM, GPU NVIDIA (uso y temperatura), red, discos y procesos en vivo cada segundo. Instalador de ~1.5 MB.",
+        category: "desktop",
+        tags: ["Tauri 2", "Rust", "React", "TypeScript"],
+        codeUrl: "https://github.com/r3xyzz/pulse-monitorET",
+        images: [
+            "demo/pulse-isla-abierta.png",
+            "demo/pulse-isla-cerrada.png"
+        ]
+    },
+    {
+        id: 12,
+        title: "Mangekyo Console",
+        description: "Ojo rojo dibujado en la consola con símbolos del teclado: la pupila sigue al mouse, tiene 10 diseños de iris con animaciones y muestra los datos del sistema al abrir PowerShell, al estilo neofetch.",
+        category: "desktop",
+        tags: ["Python", "PowerShell", "Terminal", "Arte ASCII"],
+        codeUrl: "https://github.com/r3xyzz/Mangekyo-Console",
+        images: [
+            "demo/mangekyo-fetch-color.png",
+            "demo/mangekyo-ojo-color.gif",
+            "demo/mangekyo-ojo-simbolos.gif",
+            "demo/mangekyo-fetch-simbolos.png",
+            "demo/mangekyo-fetch-interactivo.png",
+            "demo/mangekyo-disenos-color.png"
+        ]
+    },
     {
         id: 9,
         title: "VTM Logistics · Dashboard Logístico",
@@ -504,7 +537,7 @@ class PortfolioApp {
             const project = this.localize(raw);
             const images = project.images ?? [];
             const hasImages = images.length > 0;
-            const categoryIcon = project.category === 'app' ? 'fas fa-mobile-screen' : 'fas fa-globe';
+            const categoryIcon = project.category === 'app' ? 'fas fa-mobile-screen' : project.category === 'desktop' ? 'fas fa-desktop' : 'fas fa-globe';
 
             const imageSection = hasImages
                 ? `<button class="project-image" data-project="${project.id}" aria-label="${this.t.viewShotsOf(project.title)}">
