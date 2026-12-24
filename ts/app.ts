@@ -160,6 +160,7 @@ const projectsEn: Record<number, { title: string; description: string; tags: str
     5: { title: 'Arma tu Tarrito · 3D Quote Tool', description: 'Quoting and 3D modeling to customize jars and packaging.', tags: ['3D', 'Quotes', 'UI'] },
     6: { title: 'Digital Transformation', description: 'Digital transformation portal to manage initiatives, connected to corporate local databases.', tags: ['Transformation', 'Management', 'Local DB'] },
     7: { title: 'Recycling Portal', description: 'Informational site about plastic recycling and sustainability.', tags: ['Recycling', 'Sustainability', 'Web'] },
+    13: { title: 'Offline Inventory Manager · Hardware Store', description: 'Windows desktop app to run a hardware store\'s inventory without internet: stock movements with history, low-stock alerts, average cost and profits per period, CSV import and export, and automatic backups.', tags: ['Python', 'SQLite', 'CustomTkinter', 'Pytest'] },
     11: { title: 'Pulse Monitor · Dynamic Island for Windows', description: 'System monitor shaped like a dynamic island: CPU, RAM, NVIDIA GPU (usage and temperature), network, disks and processes, live every second. ~1.5 MB installer.', tags: ['Tauri 2', 'Rust', 'React', 'TypeScript'] },
     12: { title: 'Mangekyo Console', description: 'Red eye drawn in the terminal with keyboard symbols: the pupil follows the mouse, it has 10 iris designs with animations, and it shows system info when PowerShell opens, neofetch style.', tags: ['Python', 'PowerShell', 'Terminal', 'ASCII art'] },
     9: { title: 'VTM Logistics · Logistics Dashboard', description: 'Transport and logistics management system: service orders, vehicle fleet, live cargo tracking and an automatic quote calculator.', tags: ['React', 'TypeScript', 'Supabase', 'Logistics'] },
@@ -169,6 +170,19 @@ const projectsEn: Record<number, { title: string; description: string; tags: str
 
 // Proyectos reales (los más recientes primero)
 const projectsData: Project[] = [
+    {
+        id: 13,
+        title: "Gestor de Inventario Offline · Ferretería",
+        description: "App de escritorio para Windows que gestiona el inventario de una ferretería sin internet: entradas y salidas con historial, alertas de stock bajo, costo promedio y ganancias por período, importación y exportación CSV y copias de seguridad automáticas.",
+        category: "desktop",
+        tags: ["Python", "SQLite", "CustomTkinter", "Pytest"],
+        codeUrl: "https://github.com/r3xyzz/Gestion-de-inventarioOFFLINE",
+        images: [
+            "demo/inventario-productos.png",
+            "demo/inventario-reportes.png",
+            "demo/inventario-ganancias.png"
+        ]
+    },
     {
         id: 11,
         title: "Pulse Monitor · Isla dinámica para Windows",
