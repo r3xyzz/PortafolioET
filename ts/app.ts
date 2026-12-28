@@ -5,7 +5,7 @@ interface Skill {
     id: number;
     name: string;
     icon: string;
-    level: number;
+    projects: number[];
 }
 
 interface Project {
@@ -19,23 +19,31 @@ interface Project {
     images?: string[];
 }
 
-// Datos de ejemplo para habilidades
+// Habilidades. "projects" son los id de projectsData cuyo código usa la tecnología:
+// de ahí sale el nivel, así que al publicar un proyecto basta con sumar su id aquí.
 const skillsData: Skill[] = [
-    { id: 1, name: "TypeScript", icon: "fas fa-code", level: 85 },
-    { id: 2, name: "HTML5", icon: "fab fa-html5", level: 95 },
-    { id: 3, name: "CSS3", icon: "fab fa-css3-alt", level: 90 },
-    { id: 4, name: "React", icon: "fab fa-react", level: 80 },
-    { id: 5, name: "Node.js", icon: "fab fa-node-js", level: 70 },
-    { id: 6, name: "Git", icon: "fab fa-git-alt", level: 85 },
-    { id: 7, name: "Diseño UI/UX", icon: "fas fa-palette", level: 75 },
-    { id: 8, name: "Bases de Datos", icon: "fas fa-database", level: 65 },
-    { id: 9, name: "Tailwind CSS", icon: "fas fa-wind", level: 75 },
-    { id: 10, name: "Python", icon: "fab fa-python", level: 65 },
-    { id: 11, name: "Django REST", icon: "fas fa-server", level: 60 },
-    { id: 12, name: "PostgreSQL · Supabase", icon: "fas fa-layer-group", level: 65 },
-    { id: 13, name: "Rust", icon: "fab fa-rust", level: 55 },
-    { id: 14, name: "Tauri", icon: "fas fa-window-maximize", level: 60 }
+    { id: 1, name: "TypeScript", icon: "fas fa-code", projects: [1, 2, 3, 4, 9, 10, 11] },
+    { id: 2, name: "HTML5", icon: "fab fa-html5", projects: [3, 4, 5, 6, 7, 8] },
+    { id: 3, name: "CSS3", icon: "fab fa-css3-alt", projects: [3, 4, 5, 6, 7, 11] },
+    { id: 4, name: "React", icon: "fab fa-react", projects: [1, 2, 9, 10, 11] },
+    { id: 5, name: "Node.js", icon: "fab fa-node-js", projects: [] }, // solo Vite, Angular CLI y scripts
+    { id: 6, name: "Git", icon: "fab fa-git-alt", projects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] },
+    { id: 7, name: "Diseño UI/UX", icon: "fas fa-palette", projects: [1, 2, 3, 5] },
+    { id: 8, name: "Bases de Datos", icon: "fas fa-database", projects: [4, 6, 8, 9, 10, 13] },
+    { id: 9, name: "Tailwind CSS", icon: "fas fa-wind", projects: [1, 2, 4, 9, 10] },
+    { id: 10, name: "Python", icon: "fab fa-python", projects: [4, 6, 10, 12, 13] },
+    { id: 11, name: "Django REST", icon: "fas fa-server", projects: [4, 10] },
+    { id: 12, name: "PostgreSQL · Supabase", icon: "fas fa-layer-group", projects: [9, 10] },
+    { id: 13, name: "Rust", icon: "fab fa-rust", projects: [11] },
+    { id: 14, name: "Tauri", icon: "fas fa-window-maximize", projects: [11] }
 ];
+
+type SkillLevel = 'high' | 'medium' | 'basic';
+const skillLevels: SkillLevel[] = ['high', 'medium', 'basic'];
+
+// Alto: 5 o más proyectos. Medio: de 2 a 4. Básico: 1 o ninguno.
+const skillLevel = (skill: Skill): SkillLevel =>
+    skill.projects.length >= 5 ? 'high' : skill.projects.length >= 2 ? 'medium' : 'basic';
 
 // ---------- Idiomas ----------
 type Lang = 'es' | 'en';
@@ -73,6 +81,7 @@ const englishText: Record<string, string> = {
     'about.statDemos': 'with screenshots to browse',
     'about.statSkills': 'technologies I use',
     'skills.title': 'Skills',
+    'skills.subtitle': 'Level based on how many of the projects below use each technology.',
     'projects.title': 'Projects',
     'projects.subtitle': 'Public projects only. Other work is not shown due to confidentiality agreements.',
     'projects.filterLabel': 'Filter projects',
@@ -113,7 +122,8 @@ const englishText: Record<string, string> = {
 const uiText = {
     es: {
         typed: ['aplicaciones web', 'apps móviles', 'sistemas con PHP y MySQL', 'interfaces claras'],
-        skillLevel: (name: string) => `Nivel en ${name}`,
+        skillLevels: { high: 'Alto', medium: 'Medio', basic: 'Básico' },
+        skillUsage: (n: number) => n === 0 ? 'Herramientas de desarrollo' : n === 1 ? '1 proyecto' : `${n} proyectos`,
         viewShots: 'Ver capturas',
         viewShotsOf: (title: string) => `Ver capturas de ${title}`,
         code: 'Código',
@@ -130,7 +140,8 @@ const uiText = {
     },
     en: {
         typed: ['web applications', 'mobile apps', 'PHP and MySQL systems', 'clear interfaces'],
-        skillLevel: (name: string) => `${name} level`,
+        skillLevels: { high: 'Advanced', medium: 'Intermediate', basic: 'Basic' },
+        skillUsage: (n: number) => n === 0 ? 'Development tooling' : n === 1 ? '1 project' : `${n} projects`,
         viewShots: 'View screenshots',
         viewShotsOf: (title: string) => `View screenshots of ${title}`,
         code: 'Code',
@@ -522,21 +533,27 @@ class PortfolioApp {
         const container = this.skillsContainer;
         if (!container) return;
 
-        container.innerHTML = skillsData.map(skill => `
-            <li class="skill-card">
-                <span class="skill-icon"><i class="${skill.icon}" aria-hidden="true"></i></span>
-                <h3 class="skill-name">${this.skillName(skill)}</h3>
-                <div class="skill-level" role="meter" aria-label="${this.t.skillLevel(this.skillName(skill))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${skill.level}">
-                    <div class="skill-progress" data-level="${skill.level}"></div>
-                </div>
-            </li>
-        `).join('');
+        container.innerHTML = skillLevels.map(level => {
+            const skills = skillsData
+                .filter(skill => skillLevel(skill) === level)
+                .sort((a, b) => b.projects.length - a.projects.length);
+            if (skills.length === 0) return '';
 
-        this.onVisible(container, () => {
-            container.querySelectorAll<HTMLElement>('.skill-progress').forEach(bar => {
-                bar.style.width = `${bar.dataset.level}%`;
-            });
-        });
+            return `
+                <section class="skill-group" aria-labelledby="skills-${level}">
+                    <h3 class="skill-level" id="skills-${level}">${this.t.skillLevels[level]}</h3>
+                    <ul class="skills-grid">
+                        ${skills.map(skill => `
+                            <li class="skill-card">
+                                <span class="skill-icon"><i class="${skill.icon}" aria-hidden="true"></i></span>
+                                <span class="skill-name">${this.skillName(skill)}</span>
+                                <span class="skill-usage">${this.t.skillUsage(skill.projects.length)}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </section>
+            `;
+        }).join('');
     }
 
     private renderProjects(): void {
